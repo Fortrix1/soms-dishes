@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Som's Dishes Restaurant | Lagos Yummy Dishes</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #C45C26; --secondary: #E67E50; --dark: #2C1810; --light: #FFF8F5;
+            --cream: #F5E6D3; --text: #333; --success: #25D366;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Poppins', sans-serif; background: var(--light); color: var(--text); line-height: 1.6; padding-bottom: 80px; }
+        h1, h2, h3 { font-family: 'Playfair Display', serif; }
+
+        /* Nav */
+        nav { background: rgba(255,255,255,0.98); padding: 1rem 5%; position: fixed; width: 100%; top: 0; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.08); }
+        .nav-container { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.8rem; font-weight: 700; color: var(--primary); text-decoration: none; }
+        .nav-links { display: flex; gap: 2rem; align-items: center; }
+        .nav-links a { color: var(--dark); text-decoration: none; font-weight: 500; transition: 0.3s; }
+        .nav-links a:hover { color: var(--primary); }
+
+        /* =========================================
+           NEW PREMIUM HERO SECTION
+           ========================================= */
+        .hero {
+            margin-top: 70px;
+            position: relative;
+            min-height: 600px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            overflow: hidden;
+            padding: 4rem 5%;
+        }
+
+        /* Background Image with Floating Animation */
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: url('https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=1600&auto=format&fit=crop') center/cover no-repeat;
+            animation: heroFloat 12s ease-in-out infinite;
+            z-index: 0;
+        }
+
+        /* Dark Gradient Overlay for Readability */
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(135deg, rgba(44, 24, 16, 0.85) 0%, rgba(196, 92, 38, 0.6) 100%);
+            z-index: 1;
+        }
+
+        .hero > * {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+        }
+
+        @keyframes heroFloat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.08); }
+        }
+
+        .hero h1 { font-size: clamp(2.2rem, 5vw, 4rem); margin-bottom: 1rem; line-height: 1.2; text-shadow: 0 2px 10px rgba(0,0,0,0.3); }
+        .hero p { font-size: 1.1rem; margin-bottom: 2.5rem; opacity: 0.95; text-shadow: 0 1px 5px rgba(0,0,0,0.3); max-width: 600px; margin-left: auto; margin-right: auto; }
+        .hero-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+        
+        .hero-btn { 
+            background: white; color: var(--primary); padding: 1rem 2.5rem; border-radius: 50px; 
+            text-decoration: none; font-weight: 600; display: inline-flex; align-items: center; gap: 0.5rem; 
+            transition: 0.3s; box-shadow: 0 5px 15px rgba(0,0,0,0.2); 
+        }
+        .hero-btn:hover { transform: translateY(-3px); box-shadow: 0 10px 25px rgba(0,0,0,0.3); }
+        .hero-btn.call { background: var(--dark); color: white; }
+
+        /* Actions */
+        .actions { padding: 4rem 5%; background: white; }
+        .actions-grid { max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+        .action-card { text-align: center; padding: 2rem; }
+        .action-card h3 { color: var(--dark); font-size: 1.8rem; margin-bottom: 1rem; }
+        .action-card p { color: #666; margin-bottom: 1.5rem; }
+        .action-btn { background: var(--primary); color: white; padding: 0.8rem 2rem; border-radius: 50px; text-decoration: none; display: inline-block; font-weight: 600; transition: 0.3s; }
+        .action-btn:hover { background: var(--secondary); transform: translateY(-2px); }
+
+        /* Popular */
+        .popular { padding: 5rem 5%; background: var(--cream); }
+        .section-title { text-align: center; font-size: 2.5rem; color: var(--dark); margin-bottom: 3rem; }
+        .popular-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
+        
+        .popular-card { background: white; border-radius: 20px; overflow: hidden; box-shadow: 0 10px 20px rgba(0,0,0,0.05); transition: transform 0.4s ease; position: relative; cursor: pointer; }
+        .popular-card:hover { transform: translateY(-8px); box-shadow: 0 20px 40px rgba(196, 92, 38, 0.15); }
+        .dish-emoji { width: 100%; height: 260px; display: flex; align-items: center; justify-content: center; font-size: 6rem; background: linear-gradient(135deg, #FFF0E6 0%, #FFE0CC 100%); }
+        .popular-card-content { padding: 1.5rem; }
+        .popular-card h3 { color: var(--dark); font-size: 1.4rem; margin-bottom: 0.5rem; }
+        .popular-card p { color: #666; font-size: 0.9rem; margin-bottom: 1rem; }
+        .price { color: var(--primary); font-size: 1.3rem; font-weight: 700; }
+
+        .popular-overlay { position: absolute; bottom: 20px; left: 50%; transform: translate(-50%, 30px); opacity: 0; transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); pointer-events: none; z-index: 10; }
+        .popular-card:hover .popular-overlay { transform: translate(-50%, 0); opacity: 1; }
+        .overlay-btn { background: white; color: var(--primary); padding: 0.8rem 1.8rem; border-radius: 50px; font-weight: 700; font-size: 0.95rem; box-shadow: 0 10px 25px rgba(0,0,0,0.15); display: flex; align-items: center; gap: 0.6rem; border: 2px solid var(--primary); }
+
+        /* Reviews */
+        .reviews { padding: 5rem 5%; background: white; }
+        .reviews-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
+        .review-card { background: var(--light); padding: 2rem; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+        .stars { color: #FFD700; font-size: 1.2rem; margin-bottom: 1rem; }
+        .review-text { color: #555; font-style: italic; margin-bottom: 1.5rem; }
+        .reviewer { font-weight: 700; color: var(--dark); }
+
+        /* Menu */
+        .full-menu { padding: 5rem 5%; background: white; }
+        .menu-container { max-width: 1000px; margin: 0 auto; }
+        .menu-category { margin-bottom: 3rem; }
+        .category-title { color: var(--dark); font-size: 1.8rem; margin-bottom: 1.5rem; padding-bottom: 0.5rem; border-bottom: 3px solid var(--primary); }
+        
+        .menu-item { background: var(--light); border-radius: 12px; margin-bottom: 1rem; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.05); display: flex; align-items: center; padding: 1rem; gap: 1rem; }
+        .menu-item-emoji { width: 70px; height: 70px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; background: #FFF0E6; flex-shrink: 0; }
+        .menu-item-info { flex: 1; }
+        .menu-item-info h4 { color: var(--dark); margin-bottom: 0.2rem; font-size: 1.1rem; }
+        .menu-item-info p { color: #666; font-size: 0.85rem; }
+        .menu-item-price { color: var(--primary); font-weight: 700; font-size: 1.1rem; margin-right: 1rem; white-space: nowrap; }
+        .btn-customize { background: var(--primary); color: white; border: none; padding: 0.6rem 1.2rem; border-radius: 25px; cursor: pointer; font-weight: 600; transition: 0.3s; font-size: 0.85rem; }
+        .btn-customize:hover { background: var(--secondary); }
+
+        .hidden-item { display: none; }
+        .hidden-item.show { display: flex; animation: fadeIn 0.4s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .see-more-container { text-align: center; margin-top: 1.5rem; }
+        .btn-see-more { background: transparent; color: var(--primary); border: 2px solid var(--primary); padding: 0.8rem 2.5rem; border-radius: 50px; cursor: pointer; font-weight: 600; font-size: 1rem; transition: 0.3s; }
+        .btn-see-more:hover { background: var(--primary); color: white; }
+
+        /* Location */
+        .location { padding: 5rem 5%; background: var(--cream); }
+        .location-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; margin-top: 2rem; }
+        .location-item { margin-bottom: 1.5rem; padding: 1rem; background: white; border-radius: 10px; box-shadow: 0 3px 10px rgba(0,0,0,0.08); }
+        .location-item h4 { color: var(--primary); margin-bottom: 0.5rem; font-size: 1.1rem; }
+        .location-item p { color: #666; line-height: 1.8; }
+        .map-container { background: white; border-radius: 15px; overflow: hidden; box-shadow: 0 5px 20px rgba(0,0,0,0.15); height: 400px; cursor: pointer; }
+        .map-container iframe { width: 100%; height: 100%; border: none; pointer-events: none; }
+
+        /* Footer */
+        footer { background: var(--dark); color: white; padding: 4rem 5% 2rem; }
+        .footer-content { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 3rem; }
+        .footer-section h3 { margin-bottom: 1.5rem; color: var(--secondary); font-size: 1.2rem; }
+        .footer-section p { color: #ccc; line-height: 1.8; margin-bottom: 0.5rem; }
+        
+        /* Social Icons Styling */
+        .social-icons { display: flex; gap: 1rem; margin-top: 1.5rem; }
+        .social-icon {
+            width: 45px; height: 45px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+        .social-icon svg { width: 22px; height: 22px; fill: white; transition: fill 0.3s ease; }
+        .social-icon:hover { background: var(--primary); transform: translateY(-5px); }
+        .social-icon:hover svg { fill: white; }
+
+        /* Floating Cart */
+        .floating-cart { position: fixed; bottom: 30px; right: 30px; background: var(--success); color: white; padding: 1rem 2rem; border-radius: 50px; box-shadow: 0 10px 30px rgba(37, 211, 102, 0.4); z-index: 1000; cursor: pointer; font-weight: 600; display: none; align-items: center; gap: 0.8rem; transition: 0.3s; border: none; font-size: 1rem; }
+        .floating-cart:hover { transform: translateY(-5px); }
+        .cart-badge { background: white; color: var(--success); width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.9rem; }
+
+        /* Modals */
+        .modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 2000; justify-content: center; align-items: center; padding: 1rem; }
+        .modal-overlay.active { display: flex; }
+        .modal-content { background: white; border-radius: 20px; padding: 2rem; max-width: 500px; width: 100%; max-height: 90vh; overflow-y: auto; position: relative; animation: slideUp 0.3s ease; }
+        .close-modal { position: absolute; top: 1rem; right: 1rem; font-size: 2rem; cursor: pointer; color: #999; background: none; border: none; }
+        @keyframes slideUp { from { transform: translateY(50px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+        .modal-header-emoji { width: 100%; height: 150px; display: flex; align-items: center; justify-content: center; font-size: 5rem; background: linear-gradient(135deg, #FFF0E6 0%, #FFE0CC 100%); border-radius: 12px; margin-bottom: 1rem; }
+        .modal-title { color: var(--dark); font-size: 1.5rem; margin-bottom: 0.5rem; }
+        .modal-price { color: var(--primary); font-size: 1.2rem; font-weight: 700; margin-bottom: 1.5rem; }
+        .addon-section { margin-bottom: 1.5rem; }
+        .addon-section h5 { color: var(--primary); margin-bottom: 1rem; font-size: 1rem; text-transform: uppercase; letter-spacing: 1px; }
+        .addon-row { display: flex; justify-content: space-between; align-items: center; padding: 0.8rem; background: var(--light); border-radius: 10px; margin-bottom: 0.5rem; }
+        .addon-info h6 { color: var(--dark); font-size: 0.95rem; margin-bottom: 0.2rem; }
+        .addon-info p { color: #666; font-size: 0.85rem; }
+        .qty-control { display: flex; align-items: center; gap: 1rem; }
+        .qty-btn { width: 32px; height: 32px; border-radius: 50%; border: 2px solid var(--primary); background: white; color: var(--primary); font-size: 1.2rem; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: 0.2s; }
+        .qty-btn:hover { background: var(--primary); color: white; }
+        .qty-val { font-weight: 700; font-size: 1.1rem; min-width: 20px; text-align: center; }
+        .btn-add-to-cart { width: 100%; background: var(--dark); color: white; border: none; padding: 1rem; border-radius: 50px; font-weight: 600; font-size: 1rem; cursor: pointer; transition: 0.3s; margin-top: 1rem; }
+        .btn-add-to-cart:hover { background: var(--primary); }
+
+        .cart-item { display: flex; justify-content: space-between; padding: 1rem 0; border-bottom: 1px solid #eee; }
+        .cart-item-name { font-weight: 600; color: var(--dark); }
+        .cart-item-addons { font-size: 0.85rem; color: #666; margin-top: 0.3rem; }
+        .cart-total { text-align: right; font-size: 1.3rem; font-weight: 700; color: var(--dark); margin-top: 1.5rem; padding-top: 1rem; border-top: 2px dashed #eee; }
+        .cart-actions { display: flex; gap: 1rem; margin-top: 1rem; }
+        .btn-clear-cart { flex: 1; background: #eee; color: #333; border: none; padding: 1rem; border-radius: 50px; font-weight: 600; cursor: pointer; transition: 0.3s; }
+        .btn-clear-cart:hover { background: #ddd; }
+        .btn-checkout { flex: 2; background: var(--success); color: white; border: none; padding: 1rem; border-radius: 50px; font-weight: 600; font-size: 1.1rem; cursor: pointer; transition: 0.3s; }
+        .btn-checkout:hover { background: #128C7E; }
+
+        /* =========================================
+           MOBILE FIXES
+           ========================================= */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .actions-grid, .location-grid, .footer-content { grid-template-columns: 1fr; }
+            
+            .hero { min-height: 500px; padding: 3rem 5%; }
+            .hero h1 { font-size: 2.2rem; }
+            
+            .popular-card { margin-bottom: 1.5rem; }
+            .dish-emoji { height: 180px; font-size: 4rem; }
+            .popular-card-content { padding: 1.2rem; padding-bottom: 4.5rem; }
+            .popular-card h3 { font-size: 1.2rem; }
+            .popular-card p { font-size: 0.85rem; }
+            .price { font-size: 1.1rem; }
+            
+            .popular-overlay { position: absolute; bottom: 15px; left: 50%; transform: translateX(-50%); opacity: 1; pointer-events: auto; width: 90%; max-width: 280px; }
+            .overlay-btn { padding: 0.7rem 1.2rem; font-size: 0.85rem; box-shadow: 0 5px 15px rgba(0,0,0,0.1); justify-content: center; }
+            .overlay-btn span:last-child { display: none; }
+            
+            .menu-item { flex-direction: column; align-items: flex-start; padding: 0.8rem; }
+            .menu-item-emoji { width: 100%; height: 100px; font-size: 3rem; }
+            .menu-item-info { width: 100%; margin-top: 0.5rem; }
+            .menu-item-price { margin-right: 0; margin-top: 0.5rem; font-size: 1rem; }
+            .btn-customize { width: 100%; margin-top: 0.8rem; padding: 0.7rem; font-size: 0.9rem; }
+            
+            .hero-btns { flex-direction: column; gap: 0.8rem; }
+            .hero-btn { width: 100%; justify-content: center; padding: 0.9rem 1.5rem; font-size: 0.95rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="nav-container">
+            <a href="#" class="logo">🍲 Som's Dishes</a>
+            <div class="nav-links">
+                <a href="#home">Home</a>
+                <a href="#popular">Popular</a>
+                <a href="#menu">Menu</a>
+                <a href="#reviews">Reviews</a>
+                <a href="#location">Location</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- NEW PREMIUM HERO SECTION -->
+    <section class="hero" id="home">
+        <div>
+            <h1>The best Nigerian cuisine this side of Lagos.</h1>
+            <p>Authentic Nigerian and West African Cuisine. Come and see why everyone is buzzing about Som's Dishes!</p>
+            <div class="hero-btns">
+                <a href="#menu" class="hero-btn">📋 View Full Menu</a>
+                <a href="tel:08101118495" class="hero-btn call">📞 Call to Order</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="actions">
+        <div class="actions-grid">
+            <div class="action-card">
+                <h3>️ Dine In</h3>
+                <p>Walk in and enjoy our delicious meals in a comfortable atmosphere. Perfect for families and groups.</p>
+                <a href="#location" class="action-btn">Find Us</a>
+            </div>
+            <div class="action-card">
+                <h3>📱 Order Takeout</h3>
+                <p>Order via WhatsApp or call us, and we'll have your meal ready for pickup or delivery.</p>
+                <a href="#menu" class="action-btn">Order Now</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="popular" id="popular">
+        <h2 class="section-title">Popular Picks</h2>
+        <div class="popular-grid" id="popular-grid"></div>
+    </section>
+
+    <section class="reviews" id="reviews">
+        <h2 class="section-title">What Our Customers Say</h2>
+        <div class="reviews-grid">
+            <div class="review-card">
+                <div class="stars">⭐⭐⭐⭐⭐</div>
+                <p class="review-text">"The Jollof rice here is absolutely fire! Best I've had in Lekki. The portion sizes are generous and the service is top notch."</p>
+                <div class="reviewer">- Chioma A.</div>
+            </div>
+            <div class="review-card">
+                <div class="stars">⭐⭐⭐⭐⭐</div>
+                <p class="review-text">"I ordered the Seafood Okro and Pounded Yam. The seafood was fresh and plentiful. Definitely my new favorite spot on Orchid Road!"</p>
+                <div class="reviewer">- Tunde B.</div>
+            </div>
+            <div class="review-card">
+                <div class="stars">⭐⭐⭐⭐⭐</div>
+                <p class="review-text">"Fast delivery and the food arrived hot. The Asun Rice is a must-try. Som's Dishes never disappoints!"</p>
+                <div class="reviewer">- Sarah O.</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="full-menu" id="menu">
+        <h2 class="section-title">Our Full Menu</h2>
+        <div class="menu-container" id="menu-container"></div>
+    </section>
+
+    <section class="location" id="location">
+        <h2 class="section-title">Visit Us Today</h2>
+        <div class="location-grid">
+            <div>
+                <div class="location-item"><h4>📍 Location</h4><p>Beside EFC GYM<br>African Orchid Road, Lekki<br>Lagos, Nigeria</p></div>
+                <div class="location-item"><h4>📞 Contact</h4><p>Phone: <a href="tel:08101118495" style="color:var(--primary); text-decoration:none;">0810 111 8495</a><br>Email: info@somsdishes.com</p></div>
+                <div class="location-item"><h4>🕐 Opening Hours</h4><p>Monday - Sunday<br>8:00 AM - 2:00 AM</p></div>
+            </div>
+            <div class="map-container" onclick="window.open('https://www.google.com/maps/search/African+Orchid+Road,+Lekki,+Lagos', '_blank')">
+                <iframe src="https://www.google.com/maps?q=African+Orchid+Road,+Lekki,+Lagos&output=embed" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>🍲 Som's Dishes</h3>
+                <p>Authentic Nigerian Cuisine<br>Beside EFC GYM<br>African Orchid Road, Lekki<br>Lagos, Nigeria</p>
+                <p>0810 111 8495</p>
+            </div>
+            <div class="footer-section">
+                <h3>Hours</h3>
+                <p>Monday–Sunday<br>8:00 AM – 2:00 AM</p>
+            </div>
+            <div class="footer-section">
+                <h3>Follow Us</h3>
+                <p>Stay updated with our latest specials and events!</p>
+                <!-- NEW SOCIAL ICONS -->
+                <div class="social-icons">
+                    <a href="https://instagram.com/dishesbysom" target="_blank" class="social-icon" aria-label="Instagram">
+                        <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                    </a>
+                    <a href="https://facebook.com" target="_blank" class="social-icon" aria-label="Facebook">
+                        <svg viewBox="0 0 24 24"><path d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.115-1.333h2.885v-5h-3.808c-3.596 0-5.192 1.583-5.192 4.615v3.385z"/></svg>
+                    </a>
+                    <a href="https://wa.me/2348101118495" target="_blank" class="social-icon" aria-label="WhatsApp">
+                        <svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <button class="floating-cart" id="floatingCart" onclick="openCartModal()">
+        🛒 View Order <span class="cart-badge" id="cartCount">0</span>
+    </button>
+
+    <!-- Customize Modal -->
+    <div class="modal-overlay" id="customizeModal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeModal('customizeModal')">&times;</button>
+            <div class="modal-header-emoji" id="modalEmoji">🍚</div>
+            <h2 class="modal-title" id="modalTitle">Dish Name</h2>
+            <div class="modal-price" id="modalPrice">₦0</div>
+            <div id="modalAddons"></div>
+            <button class="btn-add-to-cart" onclick="confirmAddToCart()">Add to Order</button>
+        </div>
+    </div>
+
+    <!-- Cart Modal -->
+    <div class="modal-overlay" id="cartModal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeModal('cartModal')">&times;</button>
+            <h2 style="color: var(--dark); margin-bottom: 1.5rem;">Your Order</h2>
+            <div id="cartItemsList"></div>
+            <div class="cart-total" id="cartTotalDisplay">Total: ₦0</div>
+            <div class="cart-actions">
+                <button class="btn-clear-cart" onclick="clearCart()">Clear Cart</button>
+                <button class="btn-checkout" onclick="checkoutWhatsApp()">📱 Send Order</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- 1. COMPLETE MENU DATA ---
+        const menuData = [
+            {
+                id: 'rice', title: '🍚 Rice & Pasta Dishes',
+                items: [
+                    { id: 'jollof', name: 'Jollof Rice', price: '2,500', emoji: '🍛', desc: 'Smoky party rice', popular: true, addons: { protein: [{name:'Chicken', price:'3,500'}, {name:'Beef', price:'1,500'}, {name:'Goat Meat', price:'2,500'}], side: [{name:'Plantain', price:'1,000'}, {name:'Moi Moi', price:'1,500'}] } },
+                    { id: 'fried', name: 'Fried Rice', price: '3,500', emoji: '🍚', desc: 'Classic Nigerian style', addons: { protein: [{name:'Chicken', price:'3,500'}, {name:'Turkey', price:'4,000'}], side: [] } },
+                    { id: 'asun-rice', name: 'Asun Rice', price: '6,000', emoji: '🌶️', desc: 'Spicy grilled goat meat', addons: { protein: [], side: [] } },
+                    { id: 'asun-pasta', name: 'Asun Pasta', price: '6,000', emoji: '🍝', desc: 'Pasta with spicy asun', addons: { protein: [], side: [] } },
+                    { id: 'native-rice', name: 'Native Rice', price: '3,500', emoji: '🥘', desc: 'Traditional palm oil rice', addons: { protein: [{name:'Fish', price:'2,500'}], side: [] } },
+                    { id: 'native-pasta', name: 'Native Pasta', price: '4,000', emoji: '🍝', desc: 'Pasta in native sauce', addons: { protein: [], side: [] } },
+                    { id: 'coconut', name: 'Coconut Rice', price: '3,500', emoji: '🥥', desc: 'Creamy coconut infused', addons: { protein: [{name:'Fish', price:'2,500'}], side: [] } },
+                    { id: 'special', name: "Som's Special Rice", price: '6,000', emoji: '👨‍🍳', desc: 'Chef signature dish', popular: true, addons: { protein: [{name:'Chicken', price:'3,500'}], side: [] } },
+                    { id: 'white-rice', name: 'White Rice', price: '1,500', emoji: '🍚', desc: 'Plain steamed rice', addons: { protein: [{name:'Stew', price:'2,000'}, {name:'Egg Sauce', price:'2,000'}], side: [] } },
+                    { id: 'rice-beans', name: 'Rice & Beans', price: '2,500', emoji: '', desc: 'Classic combo', addons: { protein: [{name:'Plantain', price:'1,000'}], side: [] } },
+                    { id: 'penne', name: 'Penne Pasta', price: '4,500', emoji: '🍝', desc: 'Al dente penne', addons: { protein: [{name:'Chicken', price:'3,500'}], side: [] } },
+                    { id: 'stir-fry', name: 'Stir Fry Pasta', price: '4,500', emoji: '🍳', desc: 'Wok tossed vegetables', addons: { protein: [{name:'Chicken', price:'3,500'}], side: [] } }
+                ]
+            },
+            {
+                id: 'soup', title: '🍲 Soups & Swallows',
+                items: [
+                    { id: 'pepper-soup', name: 'Pepper Soup', price: '3,500', emoji: '🌶️', desc: 'Hot & spicy broth', popular: true, addons: { swallow: [{name:'Eba', price:'700'}], protein: [{name:'Goat Meat', price:'2,500'}, {name:'Fish', price:'2,000'}] } },
+                    { id: 'egusi', name: 'Egusi Soup', price: '3,000', emoji: '🥣', desc: 'Melon seed soup', addons: { swallow: [{name:'Pounded Yam', price:'900'}, {name:'Eba', price:'700'}, {name:'Semo', price:'800'}], protein: [{name:'Assorted Meat', price:'2,000'}] } },
+                    { id: 'ogbono', name: 'Ogbono Soup', price: '3,000', emoji: '🥣', desc: 'Draw soup classic', addons: { swallow: [{name:'Pounded Yam', price:'900'}], protein: [{name:'Beef', price:'1,500'}] } },
+                    { id: 'oha', name: 'Oha Soup', price: '3,500', emoji: '🥬', desc: 'Traditional leafy soup', addons: { swallow: [{name:'Pounded Yam', price:'900'}], protein: [] } },
+                    { id: 'white-soup', name: 'White Soup', price: '4,500', emoji: '🍲', desc: 'Peppered goat meat soup', addons: { swallow: [{name:'Pounded Yam', price:'900'}], protein: [] } },
+                    { id: 'afang', name: 'Afang Soup', price: '4,500', emoji: '🥬', desc: 'Rich vegetable soup', addons: { swallow: [{name:'Eba', price:'700'}], protein: [{name:'Assorted Meat', price:'2,000'}] } },
+                    { id: 'veg', name: 'Vegetable Soup', price: '3,500', emoji: '', desc: 'Fresh garden greens', addons: { swallow: [{name:'Eba', price:'700'}], protein: [] } },
+                    { id: 'okro', name: 'Okro Soup', price: '3,000', emoji: '🥣', desc: 'Classic okro', addons: { swallow: [{name:'Pounded Yam', price:'900'}], protein: [{name:'Beef', price:'1,500'}] } },
+                    { id: 'seafood', name: 'Seafood Okro', price: '11,000', emoji: '🦐', desc: 'Premium seafood mix', addons: { swallow: [{name:'Eba', price:'700'}], protein: [] } },
+                    { id: 'pounded', name: 'Pounded Yam', price: '900', emoji: '🥟', desc: 'Smooth swallow', addons: { soup: [{name:'Egusi', price:'3,000'}, {name:'Efo Riro', price:'3,000'}] } },
+                    { id: 'semo', name: 'Semo', price: '800', emoji: '🥟', desc: 'Semolina swallow', addons: { soup: [{name:'Egusi', price:'3,000'}] } },
+                    { id: 'eba', name: 'Eba', price: '700', emoji: '🥟', desc: 'Garri swallow', addons: { soup: [{name:'Egusi', price:'3,000'}, {name:'Ogbono', price:'3,000'}] } },
+                    { id: 'fufu', name: 'Fufu', price: '800', emoji: '🥟', desc: 'Cassava swallow', addons: { soup: [{name:'White Soup', price:'4,500'}] } }
+                ]
+            },
+            {
+                id: 'sides', title: '🥘 Sides, Stews & Beans',
+                items: [
+                    { id: 'porridge', name: 'Porridge Beans', price: '2,500', emoji: '🫘', desc: 'Ewa agoyin style', addons: { side: [{name:'Plantain', price:'1,000'}] } },
+                    { id: 'yamarita', name: 'Yamarita', price: '1,000', emoji: '🍳', desc: 'Fried yam & egg', addons: { side: [] } },
+                    { id: 'moi-moi', name: 'Moi Moi', price: '1,500', emoji: '', desc: 'Steamed bean pudding', addons: { side: [{name:'Custard', price:'1,000'}] } },
+                    { id: 'plantain', name: 'Plantain (Dodo)', price: '1,000', emoji: '🍌', desc: 'Fried dodo', addons: { side: [] } },
+                    { id: 'pepper-stew', name: 'Pepper Stew', price: '2,000', emoji: '🍅', desc: 'Spicy tomato base', addons: { side: [{name:'Rice', price:'1,500'}] } },
+                    { id: 'egg-sauce', name: 'Egg Sauce', price: '2,000', emoji: '', desc: 'Scrambled egg stew', addons: { side: [{name:'Rice', price:'1,500'}, {name:'Bread', price:'500'}] } },
+                    { id: 'stew', name: 'Stew', price: '2,000', emoji: '🍲', desc: 'Classic Nigerian stew', addons: { side: [{name:'Rice', price:'1,500'}] } }
+                ]
+            },
+            {
+                id: 'protein', title: '🍗 Proteins & Meats',
+                items: [
+                    { id: 'chicken', name: 'Chicken', price: '3,500', emoji: '🍗', desc: 'Fried or grilled', addons: { side: [{name:'Plantain', price:'1,000'}, {name:'Rice', price:'2,500'}] } },
+                    { id: 'wings', name: 'Chicken Wings', price: '3,000', emoji: '🍗', desc: 'Crispy wings', addons: { side: [] } },
+                    { id: 'turkey', name: 'Turkey', price: '4,500', emoji: '', desc: 'Fried turkey', addons: { side: [] } },
+                    { id: 'beef', name: 'Beef', price: '1,500', emoji: '🥩', desc: 'Tender cuts', addons: { side: [] } },
+                    { id: 'goat', name: 'Goat Meat', price: '2,500', emoji: '🐐', desc: 'Asun or boiled', addons: { side: [] } },
+                    { id: 'gizzard', name: 'Gizzard', price: '3,000', emoji: '🍖', desc: 'Spicy fried', addons: { side: [] } },
+                    { id: 'snail', name: 'Snail', price: '4,500', emoji: '🐌', desc: 'Fresh giant snail', addons: { side: [] } }
+                ]
+            }
+        ];
+
+        // --- 2. RENDER FUNCTIONS ---
+        function renderPopular() {
+            let popularItems = [];
+            menuData.forEach(cat => { cat.items.forEach(item => { if(item.popular) popularItems.push({...item, catId: cat.id}); }); });
+            if(popularItems.length < 3) { popularItems = [{...menuData[0].items[0], catId: 'rice'}, {...menuData[1].items[0], catId: 'soup'}, {...menuData[1].items[1], catId: 'soup'}]; }
+
+            const grid = document.getElementById('popular-grid');
+            grid.innerHTML = popularItems.slice(0, 3).map(item => `
+                <div class="popular-card" onclick="openCustomizeModal('${item.catId}', '${item.id}')">
+                    <div class="dish-emoji">${item.emoji}</div>
+                    <div class="popular-card-content">
+                        <h3>${item.name}</h3>
+                        <p>${item.desc}</p>
+                        <div class="price">₦${item.price}</div>
+                    </div>
+                    <div class="popular-overlay">
+                        <div class="overlay-btn"><span>🛒</span> Customize & Order <span>→</span></div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderMenu() {
+            const container = document.getElementById('menu-container');
+            let html = '';
+            menuData.forEach(cat => {
+                html += `<div class="menu-category">
+                    <h3 class="category-title">${cat.title}</h3>
+                    <div id="items-${cat.id}">`;
+                cat.items.forEach((item, index) => {
+                    const isHidden = index >= 3 ? 'hidden-item' : ''; 
+                    html += `
+                        <div class="menu-item ${isHidden}">
+                            <div class="menu-item-emoji">${item.emoji}</div>
+                            <div class="menu-item-info">
+                                <h4>${item.name}</h4>
+                                <p>${item.desc}</p>
+                            </div>
+                            <div class="menu-item-price">₦${item.price}</div>
+                            <button class="btn-customize" onclick="openCustomizeModal('${cat.id}', '${item.id}')">Customize</button>
+                        </div>`;
+                });
+                html += `</div>
+                    <div class="see-more-container">
+                        <button class="btn-see-more" id="btn-${cat.id}" onclick="toggleSeeMore('${cat.id}')">See More Meals</button>
+                    </div>
+                </div>`;
+            });
+            container.innerHTML = html;
+        }
+
+        function toggleSeeMore(catId) {
+            const container = document.getElementById(`items-${catId}`);
+            const hiddenItems = container.querySelectorAll('.hidden-item');
+            const btn = document.getElementById(`btn-${catId}`);
+            let isShowing = false;
+            hiddenItems.forEach(item => { if (item.classList.contains('show')) { item.classList.remove('show'); } else { item.classList.add('show'); isShowing = true; } });
+            btn.textContent = isShowing ? 'Show Less' : 'See More Meals';
+        }
+
+        // --- 3. MODAL & CART LOGIC ---
+        let currentItem = null; let currentQuantities = {}; let cart = [];
+
+        function openCustomizeModal(catId, itemId) {
+            const category = menuData.find(c => c.id === catId);
+            currentItem = category.items.find(i => i.id === itemId);
+            currentQuantities = {};
+
+            document.getElementById('modalEmoji').textContent = currentItem.emoji;
+            document.getElementById('modalTitle').textContent = currentItem.name;
+            document.getElementById('modalPrice').textContent = `₦${currentItem.price}`;
+
+            let addonsHtml = '';
+            for (const [sectionName, items] of Object.entries(currentItem.addons)) {
+                if (items.length > 0) {
+                    addonsHtml += `<div class="addon-section"><h5>Add ${sectionName.charAt(0).toUpperCase() + sectionName.slice(1)}</h5>`;
+                    items.forEach(addon => {
+                        const key = `${sectionName}-${addon.name}`; currentQuantities[key] = 0;
+                        addonsHtml += `<div class="addon-row"><div class="addon-info"><h6>${addon.name}</h6><p>₦${addon.price}</p></div><div class="qty-control"><button class="qty-btn" onclick="updateQty('${key}', -1)">-</button><span class="qty-val" id="qty-${key}">0</span><button class="qty-btn" onclick="updateQty('${key}', 1)">+</button></div></div>`;
+                    });
+                    addonsHtml += `</div>`;
+                }
+            }
+            if (addonsHtml === '') addonsHtml = '<p style="color:#666; text-align:center; padding: 1rem;">No add-ons available.</p>';
+            document.getElementById('modalAddons').innerHTML = addonsHtml;
+            document.getElementById('customizeModal').classList.add('active');
+        }
+
+        function updateQty(key, change) { let val = currentQuantities[key] + change; if (val < 0) val = 0; currentQuantities[key] = val; document.getElementById(`qty-${key}`).textContent = val; }
+
+        function parsePrice(priceStr) { if (!priceStr) return 0; const basePriceStr = priceStr.toString().split('-')[0]; const digitsOnly = basePriceStr.replace(/[^0-9]/g, ''); return digitsOnly ? parseInt(digitsOnly, 10) : 0; }
+
+        function confirmAddToCart() {
+            const addonsList = []; let totalAddons = 0;
+            for (const [key, qty] of Object.entries(currentQuantities)) {
+                if (qty > 0) {
+                    const [section, name] = key.split('-'); const addon = currentItem.addons[section].find(a => a.name === name);
+                    if(addon) { addonsList.push(`${name} x${qty} (₦${addon.price})`); totalAddons += parsePrice(addon.price) * qty; }
+                }
+            }
+            cart.push({ name: currentItem.name, price: currentItem.price, basePrice: parsePrice(currentItem.price), addons: addonsList, total: parsePrice(currentItem.price) + totalAddons });
+            updateCartUI(); closeModal('customizeModal');
+        }
+
+        function updateCartUI() { const btn = document.getElementById('floatingCart'); const count = document.getElementById('cartCount'); if (cart.length > 0) { btn.style.display = 'flex'; count.textContent = cart.length; } else { btn.style.display = 'none'; } }
+
+        function openCartModal() {
+            const list = document.getElementById('cartItemsList'); let grandTotal = 0;
+            if (cart.length === 0) { list.innerHTML = '<p style="text-align:center; color:#666;">Your cart is empty.</p>'; } 
+            else {
+                list.innerHTML = cart.map((item, index) => { grandTotal += item.total; return `<div class="cart-item"><div><div class="cart-item-name">${index + 1}. ${item.name} <span style="color:var(--primary)">(₦${item.price})</span></div>${item.addons.length > 0 ? `<div class="cart-item-addons">+ ${item.addons.join(', ')}</div>` : ''}</div><button onclick="removeFromCart(${index})" style="background:none; border:none; color:red; cursor:pointer; font-size:1.2rem;">&times;</button></div>`; }).join('');
+            }
+            document.getElementById('cartTotalDisplay').textContent = `Total: ₦${grandTotal.toLocaleString()}`;
+            document.getElementById('cartModal').classList.add('active');
+        }
+
+        function removeFromCart(index) { cart.splice(index, 1); updateCartUI(); openCartModal(); }
+        function clearCart() { cart = []; updateCartUI(); openCartModal(); }
+
+        function checkoutWhatsApp() {
+            if (cart.length === 0) return;
+            let message = `*New Order from Som's Dishes Website*%0A%0A`; let grandTotal = 0;
+            cart.forEach((item, index) => {
+                grandTotal += item.total; message += `*${index + 1}. ${item.name}* (₦${item.price})%0A`;
+                item.addons.forEach(addon => { message += `   ➕ ${addon}%0A`; }); message += `%0A`;
+            });
+            message += `*TOTAL: ₦${grandTotal.toLocaleString()}*%0A%0APlease confirm my order. Thank you!`;
+            window.open(`https://wa.me/2348101118495?text=${message}`, '_blank');
+        }
+
+        function closeModal(id) { document.getElementById(id).classList.remove('active'); }
+        window.onclick = function(event) { if (event.target.classList.contains('modal-overlay')) event.target.classList.remove('active'); }
+
+        async function loadLiveMenu() {
+            const BIN_URL = ''; const BIN_KEY = ''; 
+            if(!BIN_URL || !BIN_KEY) return; 
+            try {
+                const res = await fetch(BIN_URL, { headers: { 'X-Master-Key': BIN_KEY } }); const data = await res.json(); const liveItems = data.record.works || [];
+                liveItems.forEach(liveItem => { menuData.forEach(cat => { const match = cat.items.find(i => i.name.toLowerCase() === liveItem.title.toLowerCase()); if(match) { if(liveItem.result1) match.price = liveItem.result1; if(liveItem.result2) match.desc = liveItem.result2; } }); });
+                renderMenu(); console.log('Live menu loaded!');
+            } catch(e) { console.log('Using offline menu.'); }
+        }
+
+        renderPopular(); renderMenu(); loadLiveMenu(); 
+    </script>
+</body>
+</html>
